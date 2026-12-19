@@ -1,0 +1,2160 @@
+{
+  "format": "hesabkala-accounting-archive",
+  "schema_version": "3.0.0",
+  "app_name": "حساب کالا",
+  "exported_at": "2026-12-19T20:07:46.927Z",
+  "store_name": "پخش اتحاد ",
+  "table_counts": {
+    "products": 10,
+    "batches": 14,
+    "purchase_invoices": 2,
+    "sales_invoices": 7,
+    "customers": 6,
+    "suppliers": 2,
+    "cheques": 6,
+    "waste_records": 1,
+    "stock_movements": 34
+  },
+  "checksum_sha256": "d4148deb49861f1b745afd8ac0f4ae228cc5071f0a560866cb987fde0232ec0f",
+  "tables": {
+    "settings": [
+      {
+        "key": "store_name",
+        "value": "پخش اتحاد "
+      },
+      {
+        "key": "store_phone",
+        "value": "۰۲۱-۶۶۵۵۴۴۳۳"
+      },
+      {
+        "key": "store_address",
+        "value": "مشهد، مصلی 30 ، فروشگاه اتحاد"
+      },
+      {
+        "key": "default_batch_strategy",
+        "value": "fefo"
+      },
+      {
+        "key": "allow_negative_stock",
+        "value": "false"
+      },
+      {
+        "key": "expiry_warning_days",
+        "value": "30"
+      },
+      {
+        "key": "good_margin_threshold",
+        "value": "20"
+      },
+      {
+        "key": "weak_margin_threshold",
+        "value": "10"
+      },
+      {
+        "key": "color_mode",
+        "value": "light"
+      }
+    ],
+    "users": [
+      {
+        "id": 1,
+        "username": "admin",
+        "password_hash": "f514e9e6107f103bccda414af8e3b0eb:b643db19d17ced8c5132585bc37af430e6af8a95e523df50d56aaa6e519e558561b4b37819610ab4194539754eb849ba3f7a38fa09a55caa5e97350482830b79",
+        "full_name": "مدیر سیستم",
+        "is_admin": 1,
+        "is_active": 1,
+        "permissions_json": "[\"dashboard\",\"accounting\",\"pos\",\"inventory\",\"expiry\",\"purchases\",\"sales\",\"customers\",\"suppliers\",\"cheques\",\"barcodes\",\"invoice_templates\",\"waste\",\"settings\",\"users\"]",
+        "allowed_categories_json": "[]",
+        "created_at": "2026-12-19T19:35:28.735Z"
+      }
+    ],
+    "categories": [
+      {
+        "id": 1,
+        "name": "برنج و حبوبات",
+        "code": "CAT-01",
+        "color": "#0F766E",
+        "description": "",
+        "is_active": 1,
+        "created_at": "2026-12-19T20:06:07.154Z"
+      },
+      {
+        "id": 2,
+        "name": "تنقلات",
+        "code": "CAT-02",
+        "color": "#0369A1",
+        "description": "",
+        "is_active": 1,
+        "created_at": "2026-12-19T20:06:07.154Z"
+      },
+      {
+        "id": 3,
+        "name": "خواربار",
+        "code": "CAT-03",
+        "color": "#B45309",
+        "description": "",
+        "is_active": 1,
+        "created_at": "2026-12-19T20:06:07.154Z"
+      },
+      {
+        "id": 4,
+        "name": "روغن و چاشنی",
+        "code": "CAT-04",
+        "color": "#BE123C",
+        "description": "",
+        "is_active": 1,
+        "created_at": "2026-12-19T20:06:07.154Z"
+      },
+      {
+        "id": 5,
+        "name": "شوینده",
+        "code": "CAT-05",
+        "color": "#6D28D9",
+        "description": "",
+        "is_active": 1,
+        "created_at": "2026-12-19T20:06:07.154Z"
+      },
+      {
+        "id": 6,
+        "name": "لبنیات",
+        "code": "CAT-06",
+        "color": "#047857",
+        "description": "",
+        "is_active": 1,
+        "created_at": "2026-12-19T20:06:07.154Z"
+      },
+      {
+        "id": 7,
+        "name": "نوشیدنی سرد",
+        "code": "CAT-07",
+        "color": "#4338CA",
+        "description": "",
+        "is_active": 1,
+        "created_at": "2026-12-19T20:06:07.154Z"
+      },
+      {
+        "id": 8,
+        "name": "نوشیدنی گرم",
+        "code": "CAT-08",
+        "color": "#334155",
+        "description": "",
+        "is_active": 1,
+        "created_at": "2026-12-19T20:06:07.154Z"
+      }
+    ],
+    "units": [
+      {
+        "id": 1,
+        "name": "عدد",
+        "symbol": "عدد",
+        "default_multiplier": 1,
+        "is_base": 1,
+        "description": "واحد پایه شمارش موجودی",
+        "is_active": 1,
+        "created_at": "2026-12-19T20:06:07.154Z"
+      },
+      {
+        "id": 2,
+        "name": "شل",
+        "symbol": "شل",
+        "default_multiplier": 6,
+        "is_base": 0,
+        "description": "بسته‌بندی چندتایی (مثلاً ۶ تایی)",
+        "is_active": 1,
+        "created_at": "2026-12-19T20:06:07.154Z"
+      },
+      {
+        "id": 3,
+        "name": "کارتن",
+        "symbol": "کارتن",
+        "default_multiplier": 12,
+        "is_base": 0,
+        "description": "بسته‌بندی عمده کارتنی",
+        "is_active": 1,
+        "created_at": "2026-12-19T20:06:07.154Z"
+      },
+      {
+        "id": 4,
+        "name": "بسته",
+        "symbol": "بسته",
+        "default_multiplier": 1,
+        "is_base": 0,
+        "description": "واحد بسته‌ای",
+        "is_active": 1,
+        "created_at": "2026-12-19T20:06:07.154Z"
+      },
+      {
+        "id": 5,
+        "name": "کیلوگرم",
+        "symbol": "ک‌گ",
+        "default_multiplier": 1,
+        "is_base": 0,
+        "description": "واحد وزنی کیلوگرم",
+        "is_active": 1,
+        "created_at": "2026-12-19T20:06:07.154Z"
+      },
+      {
+        "id": 6,
+        "name": "گرم",
+        "symbol": "گ",
+        "default_multiplier": 1,
+        "is_base": 0,
+        "description": "واحد وزنی گرم",
+        "is_active": 1,
+        "created_at": "2026-12-19T20:06:07.154Z"
+      },
+      {
+        "id": 7,
+        "name": "لیتر",
+        "symbol": "ل",
+        "default_multiplier": 1,
+        "is_base": 0,
+        "description": "واحد حجمی لیتر",
+        "is_active": 1,
+        "created_at": "2026-12-19T20:06:07.154Z"
+      },
+      {
+        "id": 8,
+        "name": "جین",
+        "symbol": "جین",
+        "default_multiplier": 12,
+        "is_base": 0,
+        "description": "هر جین معادل ۱۲ عدد",
+        "is_active": 1,
+        "created_at": "2026-12-19T20:06:07.154Z"
+      },
+      {
+        "id": 9,
+        "name": "بطری",
+        "symbol": "بطری",
+        "default_multiplier": 1,
+        "is_base": 0,
+        "description": "بسته‌بندی بطری",
+        "is_active": 1,
+        "created_at": "2026-12-19T20:06:07.154Z"
+      },
+      {
+        "id": 10,
+        "name": "قوطی",
+        "symbol": "قوطی",
+        "default_multiplier": 1,
+        "is_base": 0,
+        "description": "بسته‌بندی قوطی",
+        "is_active": 1,
+        "created_at": "2026-12-19T20:06:07.154Z"
+      }
+    ],
+    "fiscal_years": [
+      {
+        "id": 1,
+        "title": "سال مالی 1405",
+        "start_date": "2026-03-21",
+        "end_date": "2027-03-20",
+        "is_active": 1,
+        "is_closed": 0,
+        "opening_cash": 0,
+        "opening_inventory_value": 0,
+        "closed_summary_json": "{}",
+        "note": "سال مالی پیش‌فرض سیستم",
+        "created_at": "2026-12-19T20:06:07.154Z"
+      }
+    ],
+    "cash_accounts": [
+      {
+        "id": 1,
+        "name": "صندوق نقدی فروشگاه",
+        "type": "cash",
+        "bank_name": "",
+        "account_number": "",
+        "opening_balance": 0,
+        "is_active": 1,
+        "note": "صندوق اصلی دریافت و پرداخت نقدی",
+        "created_at": "2026-12-19T20:06:07.154Z"
+      },
+      {
+        "id": 2,
+        "name": "دستگاه کارت‌خوان (حساب بانکی اصلی)",
+        "type": "pos",
+        "bank_name": "بانک ملی",
+        "account_number": "",
+        "opening_balance": 0,
+        "is_active": 1,
+        "note": "واریزی‌های کارت‌خوان صندوق",
+        "created_at": "2026-12-19T20:06:07.154Z"
+      }
+    ],
+    "account_transfers": [],
+    "expenses": [],
+    "suppliers": [
+      {
+        "id": 1,
+        "name": "شرکت پخش آفتاب",
+        "contact_name": "مهندس حسینی",
+        "phone": "021-88776655",
+        "address": "",
+        "credit_limit": 200000000,
+        "note": "",
+        "created_at": "2026-12-19T19:35:28.739Z"
+      },
+      {
+        "id": 2,
+        "name": "توزیع سراسری کاسپین",
+        "contact_name": "آقای شریفی",
+        "phone": "021-55443322",
+        "address": "",
+        "credit_limit": 150000000,
+        "note": "",
+        "created_at": "2026-12-19T19:35:28.739Z"
+      }
+    ],
+    "products": [
+      {
+        "id": 1,
+        "name": "روغن آفتابگردان ۱ لیتری",
+        "category": "روغن و چاشنی",
+        "sku": "OIL-1000",
+        "min_stock": 24,
+        "is_active": 1,
+        "note": "",
+        "deleted_at": null,
+        "created_at": "2026-12-19T18:46:33.805Z"
+      },
+      {
+        "id": 2,
+        "name": "شکر سفید بسته ۱ کیلویی",
+        "category": "خواربار",
+        "sku": "SUG-1000",
+        "min_stock": 30,
+        "is_active": 1,
+        "note": "",
+        "deleted_at": null,
+        "created_at": "2026-12-19T18:46:33.806Z"
+      },
+      {
+        "id": 3,
+        "name": "برنج طارم هاشمی ۵ کیلویی",
+        "category": "برنج و حبوبات",
+        "sku": "RIC-5000",
+        "min_stock": 10,
+        "is_active": 1,
+        "note": "",
+        "deleted_at": null,
+        "created_at": "2026-12-19T18:46:33.807Z"
+      },
+      {
+        "id": 4,
+        "name": "چای سیاه ممتاز ۵۰۰ گرمی",
+        "category": "نوشیدنی گرم",
+        "sku": "TEA-500",
+        "min_stock": 15,
+        "is_active": 1,
+        "note": "",
+        "deleted_at": null,
+        "created_at": "2026-12-19T18:46:33.807Z"
+      },
+      {
+        "id": 5,
+        "name": "ماکارونی فرمی ۷۰۰ گرمی",
+        "category": "خواربار",
+        "sku": "MAC-700",
+        "min_stock": 20,
+        "is_active": 1,
+        "note": "",
+        "deleted_at": null,
+        "created_at": "2026-12-19T18:46:33.808Z"
+      },
+      {
+        "id": 6,
+        "name": "شیر پرچرب تتراپک ۱ لیتری",
+        "category": "لبنیات",
+        "sku": "MLK-1000",
+        "min_stock": 24,
+        "is_active": 1,
+        "note": "",
+        "deleted_at": null,
+        "created_at": "2026-12-19T18:46:33.808Z"
+      },
+      {
+        "id": 7,
+        "name": "رب گوجه‌فرنگی ۸۰۰ گرمی",
+        "category": "روغن و چاشنی",
+        "sku": "TOM-800",
+        "min_stock": 18,
+        "is_active": 1,
+        "note": "",
+        "deleted_at": null,
+        "created_at": "2026-12-19T18:46:33.808Z"
+      },
+      {
+        "id": 8,
+        "name": "نوشابه خانواده ۱.۵ لیتری",
+        "category": "نوشیدنی سرد",
+        "sku": "SODA-1500",
+        "min_stock": 24,
+        "is_active": 1,
+        "note": "",
+        "deleted_at": null,
+        "created_at": "2026-12-19T18:46:33.809Z"
+      },
+      {
+        "id": 9,
+        "name": "بیسکویت ساده ۲۰۰ گرمی",
+        "category": "تنقلات",
+        "sku": "BSC-200",
+        "min_stock": 30,
+        "is_active": 1,
+        "note": "",
+        "deleted_at": null,
+        "created_at": "2026-12-19T18:46:33.809Z"
+      },
+      {
+        "id": 10,
+        "name": "مایع ظرفشویی ۱ لیتری",
+        "category": "شوینده",
+        "sku": "DSH-1000",
+        "min_stock": 15,
+        "is_active": 1,
+        "note": "",
+        "deleted_at": null,
+        "created_at": "2026-12-19T18:46:33.810Z"
+      }
+    ],
+    "product_units": [
+      {
+        "id": 1,
+        "product_id": 1,
+        "unit_type": "count",
+        "label": "عدد",
+        "multiplier": 1
+      },
+      {
+        "id": 2,
+        "product_id": 1,
+        "unit_type": "pack",
+        "label": "شل",
+        "multiplier": 6
+      },
+      {
+        "id": 3,
+        "product_id": 1,
+        "unit_type": "carton",
+        "label": "کارتن",
+        "multiplier": 12
+      },
+      {
+        "id": 4,
+        "product_id": 2,
+        "unit_type": "count",
+        "label": "عدد",
+        "multiplier": 1
+      },
+      {
+        "id": 5,
+        "product_id": 2,
+        "unit_type": "carton",
+        "label": "کارتن",
+        "multiplier": 10
+      },
+      {
+        "id": 6,
+        "product_id": 3,
+        "unit_type": "count",
+        "label": "عدد",
+        "multiplier": 1
+      },
+      {
+        "id": 7,
+        "product_id": 3,
+        "unit_type": "carton",
+        "label": "کارتن",
+        "multiplier": 4
+      },
+      {
+        "id": 8,
+        "product_id": 4,
+        "unit_type": "count",
+        "label": "عدد",
+        "multiplier": 1
+      },
+      {
+        "id": 9,
+        "product_id": 4,
+        "unit_type": "pack",
+        "label": "شل",
+        "multiplier": 6
+      },
+      {
+        "id": 10,
+        "product_id": 4,
+        "unit_type": "carton",
+        "label": "کارتن",
+        "multiplier": 12
+      },
+      {
+        "id": 11,
+        "product_id": 5,
+        "unit_type": "count",
+        "label": "عدد",
+        "multiplier": 1
+      },
+      {
+        "id": 12,
+        "product_id": 5,
+        "unit_type": "carton",
+        "label": "کارتن",
+        "multiplier": 20
+      },
+      {
+        "id": 13,
+        "product_id": 6,
+        "unit_type": "count",
+        "label": "عدد",
+        "multiplier": 1
+      },
+      {
+        "id": 14,
+        "product_id": 6,
+        "unit_type": "pack",
+        "label": "شل",
+        "multiplier": 6
+      },
+      {
+        "id": 15,
+        "product_id": 6,
+        "unit_type": "carton",
+        "label": "کارتن",
+        "multiplier": 12
+      },
+      {
+        "id": 16,
+        "product_id": 7,
+        "unit_type": "count",
+        "label": "عدد",
+        "multiplier": 1
+      },
+      {
+        "id": 17,
+        "product_id": 7,
+        "unit_type": "carton",
+        "label": "کارتن",
+        "multiplier": 12
+      },
+      {
+        "id": 18,
+        "product_id": 8,
+        "unit_type": "count",
+        "label": "عدد",
+        "multiplier": 1
+      },
+      {
+        "id": 19,
+        "product_id": 8,
+        "unit_type": "pack",
+        "label": "شل",
+        "multiplier": 6
+      },
+      {
+        "id": 20,
+        "product_id": 9,
+        "unit_type": "count",
+        "label": "عدد",
+        "multiplier": 1
+      },
+      {
+        "id": 21,
+        "product_id": 9,
+        "unit_type": "pack",
+        "label": "شل",
+        "multiplier": 6
+      },
+      {
+        "id": 22,
+        "product_id": 9,
+        "unit_type": "carton",
+        "label": "کارتن",
+        "multiplier": 24
+      },
+      {
+        "id": 23,
+        "product_id": 10,
+        "unit_type": "count",
+        "label": "عدد",
+        "multiplier": 1
+      },
+      {
+        "id": 24,
+        "product_id": 10,
+        "unit_type": "carton",
+        "label": "کارتن",
+        "multiplier": 12
+      }
+    ],
+    "purchase_invoices": [
+      {
+        "id": 1,
+        "invoice_number": "PO-1001",
+        "supplier_name": "شرکت پخش آفتاب",
+        "supplier_invoice_no": "A-4021",
+        "purchase_date": "2026-11-04",
+        "total_amount": 53698000,
+        "note": "بار سری اول انبار",
+        "created_at": "2026-12-19T18:46:33.811Z",
+        "supplier_id": 1
+      },
+      {
+        "id": 2,
+        "invoice_number": "PO-1002",
+        "supplier_name": "توزیع سراسری کاسپین",
+        "supplier_invoice_no": "C-8812",
+        "purchase_date": "2026-12-07",
+        "total_amount": 42338000,
+        "note": "بار جدید با افزایش قیمت کارخانه",
+        "created_at": "2026-12-19T18:46:33.816Z",
+        "supplier_id": 2
+      }
+    ],
+    "batches": [
+      {
+        "id": 1,
+        "product_id": 1,
+        "batch_number": 1,
+        "purchase_invoice_id": 1,
+        "buy_price": 72000,
+        "sell_price": 88000,
+        "expiry_date": "2027-01-10",
+        "initial_qty": 100,
+        "remaining_qty": 20,
+        "entry_date": "2026-11-04",
+        "barcode": "SP000100150",
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.812Z"
+      },
+      {
+        "id": 2,
+        "product_id": 2,
+        "batch_number": 1,
+        "purchase_invoice_id": 1,
+        "buy_price": 38000,
+        "sell_price": 46000,
+        "expiry_date": "2027-06-17",
+        "initial_qty": 120,
+        "remaining_qty": 75,
+        "entry_date": "2026-11-04",
+        "barcode": "SP000200187",
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.812Z"
+      },
+      {
+        "id": 3,
+        "product_id": 3,
+        "batch_number": 1,
+        "purchase_invoice_id": 1,
+        "buy_price": 460000,
+        "sell_price": 540000,
+        "expiry_date": "2027-08-16",
+        "initial_qty": 40,
+        "remaining_qty": 30,
+        "entry_date": "2026-11-04",
+        "barcode": "SP000300127",
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.813Z"
+      },
+      {
+        "id": 4,
+        "product_id": 4,
+        "batch_number": 1,
+        "purchase_invoice_id": 1,
+        "buy_price": 165000,
+        "sell_price": 215000,
+        "expiry_date": "2027-10-15",
+        "initial_qty": 60,
+        "remaining_qty": 40,
+        "entry_date": "2026-11-04",
+        "barcode": "SP000400164",
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.813Z"
+      },
+      {
+        "id": 5,
+        "product_id": 5,
+        "batch_number": 1,
+        "purchase_invoice_id": 1,
+        "buy_price": 24000,
+        "sell_price": 31000,
+        "expiry_date": "2027-05-18",
+        "initial_qty": 100,
+        "remaining_qty": 60,
+        "entry_date": "2026-11-04",
+        "barcode": "SP000500104",
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.813Z"
+      },
+      {
+        "id": 6,
+        "product_id": 6,
+        "batch_number": 1,
+        "purchase_invoice_id": 1,
+        "buy_price": 31000,
+        "sell_price": 39000,
+        "expiry_date": "2026-12-15",
+        "initial_qty": 18,
+        "remaining_qty": 14,
+        "entry_date": "2026-11-04",
+        "barcode": "SP000600141",
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.814Z"
+      },
+      {
+        "id": 7,
+        "product_id": 7,
+        "batch_number": 1,
+        "purchase_invoice_id": 1,
+        "buy_price": 62000,
+        "sell_price": 78000,
+        "expiry_date": "2027-03-04",
+        "initial_qty": 80,
+        "remaining_qty": 44,
+        "entry_date": "2026-11-04",
+        "barcode": "SP000700178",
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.814Z"
+      },
+      {
+        "id": 8,
+        "product_id": 8,
+        "batch_number": 1,
+        "purchase_invoice_id": 1,
+        "buy_price": 34000,
+        "sell_price": 41000,
+        "expiry_date": "2027-03-14",
+        "initial_qty": 30,
+        "remaining_qty": 4,
+        "entry_date": "2026-11-04",
+        "barcode": "SP000800118",
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.814Z"
+      },
+      {
+        "id": 9,
+        "product_id": 9,
+        "batch_number": 1,
+        "purchase_invoice_id": 1,
+        "buy_price": 18000,
+        "sell_price": 24000,
+        "expiry_date": "2027-02-05",
+        "initial_qty": 90,
+        "remaining_qty": 43,
+        "entry_date": "2026-11-04",
+        "barcode": "SP000900155",
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.815Z"
+      },
+      {
+        "id": 10,
+        "product_id": 10,
+        "batch_number": 1,
+        "purchase_invoice_id": 1,
+        "buy_price": 44000,
+        "sell_price": 58000,
+        "expiry_date": "2027-11-04",
+        "initial_qty": 70,
+        "remaining_qty": 36,
+        "entry_date": "2026-11-04",
+        "barcode": "SP001000192",
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.815Z"
+      },
+      {
+        "id": 11,
+        "product_id": 1,
+        "batch_number": 2,
+        "purchase_invoice_id": 2,
+        "buy_price": 82000,
+        "sell_price": 102000,
+        "expiry_date": "2027-07-02",
+        "initial_qty": 200,
+        "remaining_qty": 200,
+        "entry_date": "2026-12-07",
+        "barcode": "SP000100263",
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.816Z"
+      },
+      {
+        "id": 12,
+        "product_id": 6,
+        "batch_number": 2,
+        "purchase_invoice_id": 2,
+        "buy_price": 34000,
+        "sell_price": 42000,
+        "expiry_date": "2027-01-02",
+        "initial_qty": 72,
+        "remaining_qty": 40,
+        "entry_date": "2026-12-07",
+        "barcode": "SP000600254",
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.817Z"
+      },
+      {
+        "id": 13,
+        "product_id": 3,
+        "batch_number": 2,
+        "purchase_invoice_id": 2,
+        "buy_price": 495000,
+        "sell_price": 585000,
+        "expiry_date": "2027-10-05",
+        "initial_qty": 30,
+        "remaining_qty": 12,
+        "entry_date": "2026-12-07",
+        "barcode": "SP000300240",
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.817Z"
+      },
+      {
+        "id": 14,
+        "product_id": 4,
+        "batch_number": 2,
+        "purchase_invoice_id": 2,
+        "buy_price": 180000,
+        "sell_price": 235000,
+        "expiry_date": "2027-12-14",
+        "initial_qty": 48,
+        "remaining_qty": 34,
+        "entry_date": "2026-12-07",
+        "barcode": "SP000400277",
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.817Z"
+      }
+    ],
+    "purchase_items": [
+      {
+        "id": 1,
+        "purchase_invoice_id": 1,
+        "product_id": 1,
+        "batch_id": 1,
+        "qty": 100,
+        "buy_price": 72000,
+        "sell_price": 88000,
+        "expiry_date": "2027-01-10",
+        "returned_qty": 0,
+        "line_total": 7200000
+      },
+      {
+        "id": 2,
+        "purchase_invoice_id": 1,
+        "product_id": 2,
+        "batch_id": 2,
+        "qty": 120,
+        "buy_price": 38000,
+        "sell_price": 46000,
+        "expiry_date": "2027-06-17",
+        "returned_qty": 0,
+        "line_total": 4560000
+      },
+      {
+        "id": 3,
+        "purchase_invoice_id": 1,
+        "product_id": 3,
+        "batch_id": 3,
+        "qty": 40,
+        "buy_price": 460000,
+        "sell_price": 540000,
+        "expiry_date": "2027-08-16",
+        "returned_qty": 0,
+        "line_total": 18400000
+      },
+      {
+        "id": 4,
+        "purchase_invoice_id": 1,
+        "product_id": 4,
+        "batch_id": 4,
+        "qty": 60,
+        "buy_price": 165000,
+        "sell_price": 215000,
+        "expiry_date": "2027-10-15",
+        "returned_qty": 0,
+        "line_total": 9900000
+      },
+      {
+        "id": 5,
+        "purchase_invoice_id": 1,
+        "product_id": 5,
+        "batch_id": 5,
+        "qty": 100,
+        "buy_price": 24000,
+        "sell_price": 31000,
+        "expiry_date": "2027-05-18",
+        "returned_qty": 0,
+        "line_total": 2400000
+      },
+      {
+        "id": 6,
+        "purchase_invoice_id": 1,
+        "product_id": 6,
+        "batch_id": 6,
+        "qty": 18,
+        "buy_price": 31000,
+        "sell_price": 39000,
+        "expiry_date": "2026-12-15",
+        "returned_qty": 0,
+        "line_total": 558000
+      },
+      {
+        "id": 7,
+        "purchase_invoice_id": 1,
+        "product_id": 7,
+        "batch_id": 7,
+        "qty": 80,
+        "buy_price": 62000,
+        "sell_price": 78000,
+        "expiry_date": "2027-03-04",
+        "returned_qty": 0,
+        "line_total": 4960000
+      },
+      {
+        "id": 8,
+        "purchase_invoice_id": 1,
+        "product_id": 8,
+        "batch_id": 8,
+        "qty": 30,
+        "buy_price": 34000,
+        "sell_price": 41000,
+        "expiry_date": "2027-03-14",
+        "returned_qty": 0,
+        "line_total": 1020000
+      },
+      {
+        "id": 9,
+        "purchase_invoice_id": 1,
+        "product_id": 9,
+        "batch_id": 9,
+        "qty": 90,
+        "buy_price": 18000,
+        "sell_price": 24000,
+        "expiry_date": "2027-02-05",
+        "returned_qty": 0,
+        "line_total": 1620000
+      },
+      {
+        "id": 10,
+        "purchase_invoice_id": 1,
+        "product_id": 10,
+        "batch_id": 10,
+        "qty": 70,
+        "buy_price": 44000,
+        "sell_price": 58000,
+        "expiry_date": "2027-11-04",
+        "returned_qty": 0,
+        "line_total": 3080000
+      },
+      {
+        "id": 11,
+        "purchase_invoice_id": 2,
+        "product_id": 1,
+        "batch_id": 11,
+        "qty": 200,
+        "buy_price": 82000,
+        "sell_price": 102000,
+        "expiry_date": "2027-07-02",
+        "returned_qty": 0,
+        "line_total": 16400000
+      },
+      {
+        "id": 12,
+        "purchase_invoice_id": 2,
+        "product_id": 6,
+        "batch_id": 12,
+        "qty": 72,
+        "buy_price": 34000,
+        "sell_price": 42000,
+        "expiry_date": "2027-01-02",
+        "returned_qty": 0,
+        "line_total": 2448000
+      },
+      {
+        "id": 13,
+        "purchase_invoice_id": 2,
+        "product_id": 3,
+        "batch_id": 13,
+        "qty": 30,
+        "buy_price": 495000,
+        "sell_price": 585000,
+        "expiry_date": "2027-10-05",
+        "returned_qty": 0,
+        "line_total": 14850000
+      },
+      {
+        "id": 14,
+        "purchase_invoice_id": 2,
+        "product_id": 4,
+        "batch_id": 14,
+        "qty": 48,
+        "buy_price": 180000,
+        "sell_price": 235000,
+        "expiry_date": "2027-12-14",
+        "returned_qty": 0,
+        "line_total": 8640000
+      }
+    ],
+    "customers": [
+      {
+        "id": 1,
+        "name": "مرتضی رضایی",
+        "shop_name": "سوپرمارکت رضایی",
+        "phone": "09123456789",
+        "address": "خیابان آزادی، کوچه ۱۲، پلاک ۴",
+        "credit_limit": 100000000,
+        "note": "مشتری عمده قدیمی",
+        "created_at": "2026-12-19T18:46:33.818Z"
+      },
+      {
+        "id": 2,
+        "name": "امید کریمی",
+        "shop_name": "فروشگاه امید",
+        "phone": "09121112233",
+        "address": "ستارخان، نبش پاتریس",
+        "credit_limit": 150000000,
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.818Z"
+      },
+      {
+        "id": 3,
+        "name": "سارا محمدی",
+        "shop_name": "مارکت شبانه آزادی",
+        "phone": "09125556677",
+        "address": "میدان انقلاب، خیابان کارگر",
+        "credit_limit": 50000000,
+        "note": "پیگیری چک برگشتی",
+        "created_at": "2026-12-19T18:46:33.819Z"
+      },
+      {
+        "id": 4,
+        "name": "",
+        "shop_name": "",
+        "phone": "09359876543",
+        "address": "",
+        "credit_limit": 20000000,
+        "note": "نام هنوز ثبت نشده",
+        "created_at": "2026-12-19T18:46:33.819Z"
+      },
+      {
+        "id": 5,
+        "name": "حسین نوری",
+        "shop_name": "هایپر گلستان",
+        "phone": "09127778899",
+        "address": "سعادت‌آباد، بلوار دریا",
+        "credit_limit": 200000000,
+        "note": "تسویه منظم",
+        "created_at": "2026-12-19T18:46:33.820Z"
+      },
+      {
+        "id": 6,
+        "name": "",
+        "shop_name": "",
+        "phone": "09150025382",
+        "address": "",
+        "credit_limit": 0,
+        "note": "ایجاد خودکار هنگام فروش",
+        "created_at": "2026-12-19T18:58:44.925Z"
+      }
+    ],
+    "sales_invoices": [
+      {
+        "id": 1,
+        "invoice_number": "INV-1001",
+        "customer_id": 1,
+        "sale_date": "2026-12-09",
+        "subtotal": 10950000,
+        "item_discount_total": 0,
+        "invoice_discount": 0,
+        "total_amount": 10950000,
+        "total_cost": 9150000,
+        "gross_profit": 1800000,
+        "status": "active",
+        "void_reason": null,
+        "deleted_at": null,
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.825Z"
+      },
+      {
+        "id": 2,
+        "invoice_number": "INV-1002",
+        "customer_id": 2,
+        "sale_date": "2026-12-12",
+        "subtotal": 9280000,
+        "item_discount_total": 0,
+        "invoice_discount": 0,
+        "total_amount": 9280000,
+        "total_cost": 7320000,
+        "gross_profit": 1960000,
+        "status": "active",
+        "void_reason": null,
+        "deleted_at": null,
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.829Z"
+      },
+      {
+        "id": 3,
+        "invoice_number": "INV-1003",
+        "customer_id": 5,
+        "sale_date": "2026-12-15",
+        "subtotal": 15212000,
+        "item_discount_total": 0,
+        "invoice_discount": 0,
+        "total_amount": 15212000,
+        "total_cost": 12486000,
+        "gross_profit": 2726000,
+        "status": "active",
+        "void_reason": null,
+        "deleted_at": null,
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.832Z"
+      },
+      {
+        "id": 4,
+        "invoice_number": "INV-1004",
+        "customer_id": 3,
+        "sale_date": "2026-12-17",
+        "subtotal": 3908000,
+        "item_discount_total": 0,
+        "invoice_discount": 0,
+        "total_amount": 3908000,
+        "total_cost": 3086000,
+        "gross_profit": 822000,
+        "status": "active",
+        "void_reason": null,
+        "deleted_at": null,
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.834Z"
+      },
+      {
+        "id": 5,
+        "invoice_number": "INV-1005",
+        "customer_id": 4,
+        "sale_date": "2026-12-18",
+        "subtotal": 1460000,
+        "item_discount_total": 0,
+        "invoice_discount": 0,
+        "total_amount": 1460000,
+        "total_cost": 1200000,
+        "gross_profit": 260000,
+        "status": "active",
+        "void_reason": null,
+        "deleted_at": null,
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.837Z"
+      },
+      {
+        "id": 6,
+        "invoice_number": "INV-1006",
+        "customer_id": null,
+        "sale_date": "2026-12-19",
+        "subtotal": 1092000,
+        "item_discount_total": 0,
+        "invoice_discount": 0,
+        "total_amount": 1092000,
+        "total_cost": 860000,
+        "gross_profit": 232000,
+        "status": "active",
+        "void_reason": null,
+        "deleted_at": null,
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.839Z"
+      },
+      {
+        "id": 7,
+        "invoice_number": "INV-1007",
+        "customer_id": 6,
+        "sale_date": "2026-12-19",
+        "subtotal": 660000,
+        "item_discount_total": 0,
+        "invoice_discount": 0,
+        "total_amount": 660000,
+        "total_cost": 204000,
+        "gross_profit": 456000,
+        "status": "active",
+        "void_reason": null,
+        "deleted_at": null,
+        "note": "",
+        "created_at": "2026-12-19T18:58:44.926Z"
+      }
+    ],
+    "sale_items": [
+      {
+        "id": 1,
+        "sales_invoice_id": 1,
+        "product_id": 1,
+        "batch_id": 1,
+        "qty": 50,
+        "returned_qty": 0,
+        "unit_price": 88000,
+        "default_sell_price": 88000,
+        "buy_price_snapshot": 72000,
+        "discount_amount": 0,
+        "line_total": 4400000,
+        "line_profit": 800000
+      },
+      {
+        "id": 2,
+        "sales_invoice_id": 1,
+        "product_id": 2,
+        "batch_id": 2,
+        "qty": 25,
+        "returned_qty": 0,
+        "unit_price": 46000,
+        "default_sell_price": 46000,
+        "buy_price_snapshot": 38000,
+        "discount_amount": 0,
+        "line_total": 1150000,
+        "line_profit": 200000
+      },
+      {
+        "id": 3,
+        "sales_invoice_id": 1,
+        "product_id": 3,
+        "batch_id": 3,
+        "qty": 10,
+        "returned_qty": 0,
+        "unit_price": 540000,
+        "default_sell_price": 540000,
+        "buy_price_snapshot": 460000,
+        "discount_amount": 0,
+        "line_total": 5400000,
+        "line_profit": 800000
+      },
+      {
+        "id": 4,
+        "sales_invoice_id": 2,
+        "product_id": 1,
+        "batch_id": 1,
+        "qty": 30,
+        "returned_qty": 0,
+        "unit_price": 88000,
+        "default_sell_price": 88000,
+        "buy_price_snapshot": 72000,
+        "discount_amount": 0,
+        "line_total": 2640000,
+        "line_profit": 480000
+      },
+      {
+        "id": 5,
+        "sales_invoice_id": 2,
+        "product_id": 4,
+        "batch_id": 4,
+        "qty": 20,
+        "returned_qty": 0,
+        "unit_price": 215000,
+        "default_sell_price": 215000,
+        "buy_price_snapshot": 165000,
+        "discount_amount": 0,
+        "line_total": 4300000,
+        "line_profit": 1000000
+      },
+      {
+        "id": 6,
+        "sales_invoice_id": 2,
+        "product_id": 7,
+        "batch_id": 7,
+        "qty": 30,
+        "returned_qty": 0,
+        "unit_price": 78000,
+        "default_sell_price": 78000,
+        "buy_price_snapshot": 62000,
+        "discount_amount": 0,
+        "line_total": 2340000,
+        "line_profit": 480000
+      },
+      {
+        "id": 7,
+        "sales_invoice_id": 3,
+        "product_id": 3,
+        "batch_id": 13,
+        "qty": 18,
+        "returned_qty": 0,
+        "unit_price": 585000,
+        "default_sell_price": 585000,
+        "buy_price_snapshot": 495000,
+        "discount_amount": 0,
+        "line_total": 10530000,
+        "line_profit": 1620000
+      },
+      {
+        "id": 8,
+        "sales_invoice_id": 3,
+        "product_id": 4,
+        "batch_id": 14,
+        "qty": 14,
+        "returned_qty": 0,
+        "unit_price": 235000,
+        "default_sell_price": 235000,
+        "buy_price_snapshot": 180000,
+        "discount_amount": 0,
+        "line_total": 3290000,
+        "line_profit": 770000
+      },
+      {
+        "id": 9,
+        "sales_invoice_id": 3,
+        "product_id": 10,
+        "batch_id": 10,
+        "qty": 24,
+        "returned_qty": 0,
+        "unit_price": 58000,
+        "default_sell_price": 58000,
+        "buy_price_snapshot": 44000,
+        "discount_amount": 0,
+        "line_total": 1392000,
+        "line_profit": 336000
+      },
+      {
+        "id": 10,
+        "sales_invoice_id": 4,
+        "product_id": 6,
+        "batch_id": 12,
+        "qty": 24,
+        "returned_qty": 0,
+        "unit_price": 42000,
+        "default_sell_price": 42000,
+        "buy_price_snapshot": 34000,
+        "discount_amount": 0,
+        "line_total": 1008000,
+        "line_profit": 192000
+      },
+      {
+        "id": 11,
+        "sales_invoice_id": 4,
+        "product_id": 8,
+        "batch_id": 8,
+        "qty": 20,
+        "returned_qty": 0,
+        "unit_price": 41000,
+        "default_sell_price": 41000,
+        "buy_price_snapshot": 34000,
+        "discount_amount": 0,
+        "line_total": 820000,
+        "line_profit": 140000
+      },
+      {
+        "id": 12,
+        "sales_invoice_id": 4,
+        "product_id": 5,
+        "batch_id": 5,
+        "qty": 40,
+        "returned_qty": 0,
+        "unit_price": 31000,
+        "default_sell_price": 31000,
+        "buy_price_snapshot": 24000,
+        "discount_amount": 0,
+        "line_total": 1240000,
+        "line_profit": 280000
+      },
+      {
+        "id": 13,
+        "sales_invoice_id": 4,
+        "product_id": 9,
+        "batch_id": 9,
+        "qty": 35,
+        "returned_qty": 0,
+        "unit_price": 24000,
+        "default_sell_price": 24000,
+        "buy_price_snapshot": 18000,
+        "discount_amount": 0,
+        "line_total": 840000,
+        "line_profit": 210000
+      },
+      {
+        "id": 14,
+        "sales_invoice_id": 5,
+        "product_id": 2,
+        "batch_id": 2,
+        "qty": 20,
+        "returned_qty": 0,
+        "unit_price": 45000,
+        "default_sell_price": 46000,
+        "buy_price_snapshot": 38000,
+        "discount_amount": 0,
+        "line_total": 900000,
+        "line_profit": 140000
+      },
+      {
+        "id": 15,
+        "sales_invoice_id": 5,
+        "product_id": 10,
+        "batch_id": 10,
+        "qty": 10,
+        "returned_qty": 0,
+        "unit_price": 56000,
+        "default_sell_price": 58000,
+        "buy_price_snapshot": 44000,
+        "discount_amount": 0,
+        "line_total": 560000,
+        "line_profit": 120000
+      },
+      {
+        "id": 16,
+        "sales_invoice_id": 6,
+        "product_id": 6,
+        "batch_id": 12,
+        "qty": 8,
+        "returned_qty": 0,
+        "unit_price": 42000,
+        "default_sell_price": 42000,
+        "buy_price_snapshot": 34000,
+        "discount_amount": 0,
+        "line_total": 336000,
+        "line_profit": 64000
+      },
+      {
+        "id": 17,
+        "sales_invoice_id": 6,
+        "product_id": 7,
+        "batch_id": 7,
+        "qty": 6,
+        "returned_qty": 0,
+        "unit_price": 78000,
+        "default_sell_price": 78000,
+        "buy_price_snapshot": 62000,
+        "discount_amount": 0,
+        "line_total": 468000,
+        "line_profit": 96000
+      },
+      {
+        "id": 18,
+        "sales_invoice_id": 6,
+        "product_id": 9,
+        "batch_id": 9,
+        "qty": 12,
+        "returned_qty": 0,
+        "unit_price": 24000,
+        "default_sell_price": 24000,
+        "buy_price_snapshot": 18000,
+        "discount_amount": 0,
+        "line_total": 288000,
+        "line_profit": 72000
+      },
+      {
+        "id": 19,
+        "sales_invoice_id": 7,
+        "product_id": 8,
+        "batch_id": 8,
+        "qty": 6,
+        "returned_qty": 0,
+        "unit_price": 110000,
+        "default_sell_price": 41000,
+        "buy_price_snapshot": 34000,
+        "discount_amount": 0,
+        "line_total": 660000,
+        "line_profit": 456000
+      }
+    ],
+    "cheques": [
+      {
+        "id": 1,
+        "type": "received",
+        "customer_id": 1,
+        "party_name": "مرتضی رضایی",
+        "sales_invoice_id": null,
+        "amount": 80000000,
+        "cheque_number": "642819",
+        "bank_name": "ملی",
+        "issue_date": "2026-12-04",
+        "due_date": "2026-12-23",
+        "status": "cleared",
+        "note": "چک خرید عمده سری قبل — ۲۰ میلیون از سقف باقی مانده",
+        "created_at": "2026-12-19T18:46:33.841Z",
+        "supplier_id": null,
+        "purchase_invoice_id": null,
+        "reference_invoice_no": ""
+      },
+      {
+        "id": 2,
+        "type": "received",
+        "customer_id": 2,
+        "party_name": "امید کریمی",
+        "sales_invoice_id": null,
+        "amount": 45000000,
+        "cheque_number": "881024",
+        "bank_name": "ملت",
+        "issue_date": "2026-11-29",
+        "due_date": "2026-12-25",
+        "status": "cleared",
+        "note": "",
+        "created_at": "2026-12-19T18:46:33.841Z",
+        "supplier_id": null,
+        "purchase_invoice_id": null,
+        "reference_invoice_no": ""
+      },
+      {
+        "id": 3,
+        "type": "received",
+        "customer_id": 3,
+        "party_name": "سارا محمدی",
+        "sales_invoice_id": null,
+        "amount": 12000000,
+        "cheque_number": "330155",
+        "bank_name": "صادرات",
+        "issue_date": "2026-11-19",
+        "due_date": "2026-12-14",
+        "status": "bounced",
+        "note": "برگشت خورده به دلیل کسری موجودی",
+        "created_at": "2026-12-19T18:46:33.842Z",
+        "supplier_id": null,
+        "purchase_invoice_id": null,
+        "reference_invoice_no": ""
+      },
+      {
+        "id": 4,
+        "type": "received",
+        "customer_id": 5,
+        "party_name": "حسین نوری",
+        "sales_invoice_id": null,
+        "amount": 65000000,
+        "cheque_number": "991402",
+        "bank_name": "پاسارگاد",
+        "issue_date": "2026-11-14",
+        "due_date": "2026-12-17",
+        "status": "cleared",
+        "note": "وصول به حساب اصلی",
+        "created_at": "2026-12-19T18:46:33.843Z",
+        "supplier_id": null,
+        "purchase_invoice_id": null,
+        "reference_invoice_no": ""
+      },
+      {
+        "id": 5,
+        "type": "paid",
+        "customer_id": null,
+        "party_name": "شرکت پخش آفتاب",
+        "sales_invoice_id": null,
+        "amount": 55000000,
+        "cheque_number": "110488",
+        "bank_name": "ملی",
+        "issue_date": "2026-12-09",
+        "due_date": "2026-12-24",
+        "status": "pending",
+        "note": "تسویه فاکتور A-4021",
+        "created_at": "2026-12-19T18:46:33.844Z",
+        "supplier_id": 1,
+        "purchase_invoice_id": null,
+        "reference_invoice_no": ""
+      },
+      {
+        "id": 6,
+        "type": "paid",
+        "customer_id": null,
+        "party_name": "توزیع سراسری کاسپین",
+        "sales_invoice_id": null,
+        "amount": 40000000,
+        "cheque_number": "110489",
+        "bank_name": "ملت",
+        "issue_date": "2026-11-24",
+        "due_date": "2026-12-16",
+        "status": "pending",
+        "note": "نیاز به پیگیری",
+        "created_at": "2026-12-19T18:46:33.844Z",
+        "supplier_id": 2,
+        "purchase_invoice_id": null,
+        "reference_invoice_no": ""
+      }
+    ],
+    "payments": [
+      {
+        "id": 1,
+        "sales_invoice_id": 1,
+        "method": "card",
+        "amount": 10950000,
+        "cheque_id": null,
+        "created_at": "2026-12-19T18:46:33.827Z"
+      },
+      {
+        "id": 2,
+        "sales_invoice_id": 2,
+        "method": "cash",
+        "amount": 9280000,
+        "cheque_id": null,
+        "created_at": "2026-12-19T18:46:33.830Z"
+      },
+      {
+        "id": 3,
+        "sales_invoice_id": 3,
+        "method": "card",
+        "amount": 15212000,
+        "cheque_id": null,
+        "created_at": "2026-12-19T18:46:33.833Z"
+      },
+      {
+        "id": 4,
+        "sales_invoice_id": 4,
+        "method": "card",
+        "amount": 3908000,
+        "cheque_id": null,
+        "created_at": "2026-12-19T18:46:33.836Z"
+      },
+      {
+        "id": 5,
+        "sales_invoice_id": 5,
+        "method": "cash",
+        "amount": 1460000,
+        "cheque_id": null,
+        "created_at": "2026-12-19T18:46:33.838Z"
+      },
+      {
+        "id": 6,
+        "sales_invoice_id": 6,
+        "method": "cash",
+        "amount": 500000,
+        "cheque_id": null,
+        "created_at": "2026-12-19T18:46:33.839Z"
+      },
+      {
+        "id": 7,
+        "sales_invoice_id": 6,
+        "method": "card",
+        "amount": 592000,
+        "cheque_id": null,
+        "created_at": "2026-12-19T18:46:33.839Z"
+      },
+      {
+        "id": 8,
+        "sales_invoice_id": 7,
+        "method": "card",
+        "amount": 660000,
+        "cheque_id": null,
+        "created_at": "2026-12-19T18:58:44.927Z"
+      }
+    ],
+    "stock_movements": [
+      {
+        "id": 1,
+        "product_id": 1,
+        "batch_id": 1,
+        "type": "purchase",
+        "qty_change": 100,
+        "qty_after": 100,
+        "ref_type": "purchase_invoice",
+        "ref_id": 1,
+        "reason": "خرید کالا (PO-1001 - شرکت پخش آفتاب)",
+        "created_at": "2026-12-19T18:46:33.812Z"
+      },
+      {
+        "id": 2,
+        "product_id": 2,
+        "batch_id": 2,
+        "type": "purchase",
+        "qty_change": 120,
+        "qty_after": 120,
+        "ref_type": "purchase_invoice",
+        "ref_id": 1,
+        "reason": "خرید کالا (PO-1001 - شرکت پخش آفتاب)",
+        "created_at": "2026-12-19T18:46:33.812Z"
+      },
+      {
+        "id": 3,
+        "product_id": 3,
+        "batch_id": 3,
+        "type": "purchase",
+        "qty_change": 40,
+        "qty_after": 40,
+        "ref_type": "purchase_invoice",
+        "ref_id": 1,
+        "reason": "خرید کالا (PO-1001 - شرکت پخش آفتاب)",
+        "created_at": "2026-12-19T18:46:33.813Z"
+      },
+      {
+        "id": 4,
+        "product_id": 4,
+        "batch_id": 4,
+        "type": "purchase",
+        "qty_change": 60,
+        "qty_after": 60,
+        "ref_type": "purchase_invoice",
+        "ref_id": 1,
+        "reason": "خرید کالا (PO-1001 - شرکت پخش آفتاب)",
+        "created_at": "2026-12-19T18:46:33.813Z"
+      },
+      {
+        "id": 5,
+        "product_id": 5,
+        "batch_id": 5,
+        "type": "purchase",
+        "qty_change": 100,
+        "qty_after": 100,
+        "ref_type": "purchase_invoice",
+        "ref_id": 1,
+        "reason": "خرید کالا (PO-1001 - شرکت پخش آفتاب)",
+        "created_at": "2026-12-19T18:46:33.813Z"
+      },
+      {
+        "id": 6,
+        "product_id": 6,
+        "batch_id": 6,
+        "type": "purchase",
+        "qty_change": 18,
+        "qty_after": 18,
+        "ref_type": "purchase_invoice",
+        "ref_id": 1,
+        "reason": "خرید کالا (PO-1001 - شرکت پخش آفتاب)",
+        "created_at": "2026-12-19T18:46:33.814Z"
+      },
+      {
+        "id": 7,
+        "product_id": 7,
+        "batch_id": 7,
+        "type": "purchase",
+        "qty_change": 80,
+        "qty_after": 80,
+        "ref_type": "purchase_invoice",
+        "ref_id": 1,
+        "reason": "خرید کالا (PO-1001 - شرکت پخش آفتاب)",
+        "created_at": "2026-12-19T18:46:33.814Z"
+      },
+      {
+        "id": 8,
+        "product_id": 8,
+        "batch_id": 8,
+        "type": "purchase",
+        "qty_change": 30,
+        "qty_after": 30,
+        "ref_type": "purchase_invoice",
+        "ref_id": 1,
+        "reason": "خرید کالا (PO-1001 - شرکت پخش آفتاب)",
+        "created_at": "2026-12-19T18:46:33.814Z"
+      },
+      {
+        "id": 9,
+        "product_id": 9,
+        "batch_id": 9,
+        "type": "purchase",
+        "qty_change": 90,
+        "qty_after": 90,
+        "ref_type": "purchase_invoice",
+        "ref_id": 1,
+        "reason": "خرید کالا (PO-1001 - شرکت پخش آفتاب)",
+        "created_at": "2026-12-19T18:46:33.815Z"
+      },
+      {
+        "id": 10,
+        "product_id": 10,
+        "batch_id": 10,
+        "type": "purchase",
+        "qty_change": 70,
+        "qty_after": 70,
+        "ref_type": "purchase_invoice",
+        "ref_id": 1,
+        "reason": "خرید کالا (PO-1001 - شرکت پخش آفتاب)",
+        "created_at": "2026-12-19T18:46:33.815Z"
+      },
+      {
+        "id": 11,
+        "product_id": 1,
+        "batch_id": 11,
+        "type": "purchase",
+        "qty_change": 200,
+        "qty_after": 200,
+        "ref_type": "purchase_invoice",
+        "ref_id": 2,
+        "reason": "خرید کالا (PO-1002 - توزیع سراسری کاسپین)",
+        "created_at": "2026-12-19T18:46:33.816Z"
+      },
+      {
+        "id": 12,
+        "product_id": 6,
+        "batch_id": 12,
+        "type": "purchase",
+        "qty_change": 72,
+        "qty_after": 72,
+        "ref_type": "purchase_invoice",
+        "ref_id": 2,
+        "reason": "خرید کالا (PO-1002 - توزیع سراسری کاسپین)",
+        "created_at": "2026-12-19T18:46:33.817Z"
+      },
+      {
+        "id": 13,
+        "product_id": 3,
+        "batch_id": 13,
+        "type": "purchase",
+        "qty_change": 30,
+        "qty_after": 30,
+        "ref_type": "purchase_invoice",
+        "ref_id": 2,
+        "reason": "خرید کالا (PO-1002 - توزیع سراسری کاسپین)",
+        "created_at": "2026-12-19T18:46:33.817Z"
+      },
+      {
+        "id": 14,
+        "product_id": 4,
+        "batch_id": 14,
+        "type": "purchase",
+        "qty_change": 48,
+        "qty_after": 48,
+        "ref_type": "purchase_invoice",
+        "ref_id": 2,
+        "reason": "خرید کالا (PO-1002 - توزیع سراسری کاسپین)",
+        "created_at": "2026-12-19T18:46:33.817Z"
+      },
+      {
+        "id": 15,
+        "product_id": 1,
+        "batch_id": 1,
+        "type": "sale",
+        "qty_change": -50,
+        "qty_after": 50,
+        "ref_type": "sales_invoice",
+        "ref_id": 1,
+        "reason": "فروش فاکتور INV-1001",
+        "created_at": "2026-12-19T18:46:33.826Z"
+      },
+      {
+        "id": 16,
+        "product_id": 2,
+        "batch_id": 2,
+        "type": "sale",
+        "qty_change": -25,
+        "qty_after": 95,
+        "ref_type": "sales_invoice",
+        "ref_id": 1,
+        "reason": "فروش فاکتور INV-1001",
+        "created_at": "2026-12-19T18:46:33.826Z"
+      },
+      {
+        "id": 17,
+        "product_id": 3,
+        "batch_id": 3,
+        "type": "sale",
+        "qty_change": -10,
+        "qty_after": 30,
+        "ref_type": "sales_invoice",
+        "ref_id": 1,
+        "reason": "فروش فاکتور INV-1001",
+        "created_at": "2026-12-19T18:46:33.827Z"
+      },
+      {
+        "id": 18,
+        "product_id": 1,
+        "batch_id": 1,
+        "type": "sale",
+        "qty_change": -30,
+        "qty_after": 20,
+        "ref_type": "sales_invoice",
+        "ref_id": 2,
+        "reason": "فروش فاکتور INV-1002",
+        "created_at": "2026-12-19T18:46:33.829Z"
+      },
+      {
+        "id": 19,
+        "product_id": 4,
+        "batch_id": 4,
+        "type": "sale",
+        "qty_change": -20,
+        "qty_after": 40,
+        "ref_type": "sales_invoice",
+        "ref_id": 2,
+        "reason": "فروش فاکتور INV-1002",
+        "created_at": "2026-12-19T18:46:33.830Z"
+      },
+      {
+        "id": 20,
+        "product_id": 7,
+        "batch_id": 7,
+        "type": "sale",
+        "qty_change": -30,
+        "qty_after": 50,
+        "ref_type": "sales_invoice",
+        "ref_id": 2,
+        "reason": "فروش فاکتور INV-1002",
+        "created_at": "2026-12-19T18:46:33.830Z"
+      },
+      {
+        "id": 21,
+        "product_id": 3,
+        "batch_id": 13,
+        "type": "sale",
+        "qty_change": -18,
+        "qty_after": 12,
+        "ref_type": "sales_invoice",
+        "ref_id": 3,
+        "reason": "فروش فاکتور INV-1003",
+        "created_at": "2026-12-19T18:46:33.832Z"
+      },
+      {
+        "id": 22,
+        "product_id": 4,
+        "batch_id": 14,
+        "type": "sale",
+        "qty_change": -14,
+        "qty_after": 34,
+        "ref_type": "sales_invoice",
+        "ref_id": 3,
+        "reason": "فروش فاکتور INV-1003",
+        "created_at": "2026-12-19T18:46:33.833Z"
+      },
+      {
+        "id": 23,
+        "product_id": 10,
+        "batch_id": 10,
+        "type": "sale",
+        "qty_change": -24,
+        "qty_after": 46,
+        "ref_type": "sales_invoice",
+        "ref_id": 3,
+        "reason": "فروش فاکتور INV-1003",
+        "created_at": "2026-12-19T18:46:33.833Z"
+      },
+      {
+        "id": 24,
+        "product_id": 6,
+        "batch_id": 12,
+        "type": "sale",
+        "qty_change": -24,
+        "qty_after": 48,
+        "ref_type": "sales_invoice",
+        "ref_id": 4,
+        "reason": "فروش فاکتور INV-1004",
+        "created_at": "2026-12-19T18:46:33.835Z"
+      },
+      {
+        "id": 25,
+        "product_id": 8,
+        "batch_id": 8,
+        "type": "sale",
+        "qty_change": -20,
+        "qty_after": 10,
+        "ref_type": "sales_invoice",
+        "ref_id": 4,
+        "reason": "فروش فاکتور INV-1004",
+        "created_at": "2026-12-19T18:46:33.835Z"
+      },
+      {
+        "id": 26,
+        "product_id": 5,
+        "batch_id": 5,
+        "type": "sale",
+        "qty_change": -40,
+        "qty_after": 60,
+        "ref_type": "sales_invoice",
+        "ref_id": 4,
+        "reason": "فروش فاکتور INV-1004",
+        "created_at": "2026-12-19T18:46:33.836Z"
+      },
+      {
+        "id": 27,
+        "product_id": 9,
+        "batch_id": 9,
+        "type": "sale",
+        "qty_change": -35,
+        "qty_after": 55,
+        "ref_type": "sales_invoice",
+        "ref_id": 4,
+        "reason": "فروش فاکتور INV-1004",
+        "created_at": "2026-12-19T18:46:33.836Z"
+      },
+      {
+        "id": 28,
+        "product_id": 2,
+        "batch_id": 2,
+        "type": "sale",
+        "qty_change": -20,
+        "qty_after": 75,
+        "ref_type": "sales_invoice",
+        "ref_id": 5,
+        "reason": "فروش فاکتور INV-1005",
+        "created_at": "2026-12-19T18:46:33.837Z"
+      },
+      {
+        "id": 29,
+        "product_id": 10,
+        "batch_id": 10,
+        "type": "sale",
+        "qty_change": -10,
+        "qty_after": 36,
+        "ref_type": "sales_invoice",
+        "ref_id": 5,
+        "reason": "فروش فاکتور INV-1005",
+        "created_at": "2026-12-19T18:46:33.838Z"
+      },
+      {
+        "id": 30,
+        "product_id": 6,
+        "batch_id": 12,
+        "type": "sale",
+        "qty_change": -8,
+        "qty_after": 40,
+        "ref_type": "sales_invoice",
+        "ref_id": 6,
+        "reason": "فروش فاکتور INV-1006",
+        "created_at": "2026-12-19T18:46:33.839Z"
+      },
+      {
+        "id": 31,
+        "product_id": 7,
+        "batch_id": 7,
+        "type": "sale",
+        "qty_change": -6,
+        "qty_after": 44,
+        "ref_type": "sales_invoice",
+        "ref_id": 6,
+        "reason": "فروش فاکتور INV-1006",
+        "created_at": "2026-12-19T18:46:33.839Z"
+      },
+      {
+        "id": 32,
+        "product_id": 9,
+        "batch_id": 9,
+        "type": "sale",
+        "qty_change": -12,
+        "qty_after": 43,
+        "ref_type": "sales_invoice",
+        "ref_id": 6,
+        "reason": "فروش فاکتور INV-1006",
+        "created_at": "2026-12-19T18:46:33.839Z"
+      },
+      {
+        "id": 33,
+        "product_id": 6,
+        "batch_id": 6,
+        "type": "waste",
+        "qty_change": -4,
+        "qty_after": 14,
+        "ref_type": "waste",
+        "ref_id": 1,
+        "reason": "ضایعات: تاریخ‌گذشته در قفسه انبار",
+        "created_at": "2026-12-19T18:46:33.845Z"
+      },
+      {
+        "id": 34,
+        "product_id": 8,
+        "batch_id": 8,
+        "type": "sale",
+        "qty_change": -6,
+        "qty_after": 4,
+        "ref_type": "sales_invoice",
+        "ref_id": 7,
+        "reason": "فروش فاکتور INV-1007",
+        "created_at": "2026-12-19T18:58:44.927Z"
+      }
+    ],
+    "waste_records": [
+      {
+        "id": 1,
+        "product_id": 6,
+        "batch_id": 6,
+        "qty": 4,
+        "unit_cost": 31000,
+        "total_loss": 124000,
+        "reason": "تاریخ‌گذشته در قفسه انبار",
+        "waste_date": "2026-12-19",
+        "created_at": "2026-12-19T18:46:33.845Z"
+      }
+    ],
+    "stocktakes": [],
+    "stocktake_items": [],
+    "invoice_templates": [
+      {
+        "id": 1,
+        "name": "رول حرارتی ۸ سانتی‌متری (۸۰mm)",
+        "is_default": 1,
+        "config_json": "{\"showLogo\":false,\"storeName\":\"پخش و سوپرمارکت بهار\",\"storePhone\":\"۰۲۱-۶۶۵۵۴۴۳۳\",\"storeAddress\":\"تهران، خیابان ولیعصر، پلاک ۱۲۴\",\"footerText\":\"از خرید شما سپاسگزاریم. کالای فروخته‌شده تا ۴۸ ساعت قابل تعویض است.\",\"fontSizePx\":11,\"paperType\":\"thermal80\",\"paperWidthMm\":80,\"paperHeightMm\":null,\"paddingMm\":3,\"fields\":{\"invoiceNumber\":true,\"jalaliDate\":true,\"customerInfo\":true,\"paymentBreakdown\":true,\"rowIndex\":true,\"productName\":true,\"batchCode\":false,\"qty\":true,\"unitPrice\":true,\"discount\":true,\"lineTotal\":true,\"subtotalSummary\":true,\"notes\":true}}",
+        "created_at": "2026-12-19T18:46:33.802Z"
+      },
+      {
+        "id": 2,
+        "name": "فاکتور رسمی A5",
+        "is_default": 0,
+        "config_json": "{\"showLogo\":false,\"storeName\":\"پخش و سوپرمارکت بهار\",\"storePhone\":\"۰۲۱-۶۶۵۵۴۴۳۳\",\"storeAddress\":\"تهران، خیابان ولیعصر، پلاک ۱۲۴\",\"footerText\":\"کالای تحویل‌شده مطابق فاکتور فوق صحیح و سالم تحویل گردید.\",\"fontSizePx\":12,\"paperType\":\"a5\",\"paperWidthMm\":148,\"paperHeightMm\":210,\"paddingMm\":8,\"fields\":{\"invoiceNumber\":true,\"jalaliDate\":true,\"customerInfo\":true,\"paymentBreakdown\":true,\"rowIndex\":true,\"productName\":true,\"batchCode\":true,\"qty\":true,\"unitPrice\":true,\"discount\":true,\"lineTotal\":true,\"subtotalSummary\":true,\"notes\":true}}",
+        "created_at": "2026-12-19T18:46:33.802Z"
+      },
+      {
+        "id": 3,
+        "name": "رول حرارتی ۵۸mm فشرده",
+        "is_default": 0,
+        "config_json": "{\"showLogo\":false,\"storeName\":\"پخش اتحاد \",\"storePhone\":\"۰۲۱-۶۶۵۵۴۴۳۳\",\"storeAddress\":\"\",\"footerText\":\"با تشکر از خرید شما\",\"fontSizePx\":10,\"paperType\":\"thermal58\",\"paperWidthMm\":58,\"paperHeightMm\":null,\"paddingMm\":2,\"headerStyle\":\"centered\",\"borderStyle\":\"dashed\",\"accentColor\":\"#111827\",\"fields\":{\"invoiceNumber\":true,\"jalaliDate\":true,\"customerInfo\":true,\"paymentBreakdown\":true,\"rowIndex\":false,\"productName\":true,\"batchCode\":false,\"qty\":true,\"unitPrice\":true,\"discount\":false,\"lineTotal\":true,\"subtotalSummary\":true,\"notes\":false,\"signatureLine\":false,\"invoiceBarcode\":false}}",
+        "created_at": "2026-12-19T19:35:28.737Z"
+      },
+      {
+        "id": 4,
+        "name": "فاکتور عمده‌فروشی A4",
+        "is_default": 0,
+        "config_json": "{\"showLogo\":false,\"storeName\":\"پخش اتحاد \",\"storeSlogan\":\"مرکز پخش عمده مواد غذایی و بهداشتی\",\"storePhone\":\"۰۲۱-۶۶۵۵۴۴۳۳\",\"storeAddress\":\"مشهد، مصلی 30 ، فروشگاه اتحاد\",\"footerText\":\"اقلام فوق پس از تطبیق با بارنامه تحویل خریدار گردید.\",\"footerNote2\":\"اعتبار این فاکتور با مهر و امضا فروشگاه معتبر است.\",\"fontSizePx\":13,\"paperType\":\"a4\",\"paperWidthMm\":210,\"paperHeightMm\":297,\"paddingMm\":12,\"headerStyle\":\"boxed\",\"borderStyle\":\"solid\",\"accentColor\":\"#0F766E\",\"fields\":{\"invoiceNumber\":true,\"jalaliDate\":true,\"customerInfo\":true,\"paymentBreakdown\":true,\"rowIndex\":true,\"productName\":true,\"batchCode\":true,\"qty\":true,\"unitPrice\":true,\"discount\":true,\"lineTotal\":true,\"subtotalSummary\":true,\"notes\":true,\"signatureLine\":true,\"invoiceBarcode\":true}}",
+        "created_at": "2026-12-19T19:35:28.737Z"
+      },
+      {
+        "id": 5,
+        "name": "پیش‌فاکتور ساده A5",
+        "is_default": 0,
+        "config_json": "{\"showLogo\":false,\"storeName\":\"پخش اتحاد \",\"storePhone\":\"۰۲۱-۶۶۵۵۴۴۳۳\",\"storeAddress\":\"مشهد، مصلی 30 ، فروشگاه اتحاد\",\"footerText\":\"این برگ پیش‌فاکتور است و قیمت‌ها تا ۲۴ ساعت اعتبار دارند.\",\"fontSizePx\":12,\"paperType\":\"a5\",\"paperWidthMm\":148,\"paperHeightMm\":210,\"paddingMm\":8,\"headerStyle\":\"centered\",\"borderStyle\":\"none\",\"accentColor\":\"#334155\",\"fields\":{\"invoiceNumber\":true,\"jalaliDate\":true,\"customerInfo\":true,\"paymentBreakdown\":false,\"rowIndex\":true,\"productName\":true,\"batchCode\":false,\"qty\":true,\"unitPrice\":true,\"discount\":true,\"lineTotal\":true,\"subtotalSummary\":true,\"notes\":true,\"signatureLine\":true,\"invoiceBarcode\":false}}",
+        "created_at": "2026-12-19T19:35:28.737Z"
+      }
+    ],
+    "label_templates": [
+      {
+        "id": 1,
+        "name": "برچسب حرارتی ۵۰×۳۰ میلی‌متر",
+        "is_default": 1,
+        "config_json": "{\"labelWidthMm\":50,\"labelHeightMm\":30,\"columns\":1,\"gapXMm\":0,\"gapYMm\":0,\"marginTopMm\":1.5,\"marginRightMm\":2,\"marginBottomMm\":1.5,\"marginLeftMm\":2,\"pageWidthMm\":50,\"pageHeightMm\":30,\"fontSizePx\":8,\"barcodeHeightPx\":30,\"showProductName\":true,\"showBarcode\":true,\"showBarcodeText\":true,\"showSellPrice\":true,\"showExpiryDate\":true,\"showBatchNumber\":false,\"storePrefix\":\"\"}",
+        "created_at": "2026-12-19T18:46:33.803Z"
+      },
+      {
+        "id": 2,
+        "name": "برچسب حرارتی ۴۰×۲۵ میلی‌متر",
+        "is_default": 0,
+        "config_json": "{\"labelWidthMm\":40,\"labelHeightMm\":25,\"columns\":1,\"gapXMm\":0,\"gapYMm\":0,\"marginTopMm\":1,\"marginRightMm\":2,\"marginBottomMm\":1,\"marginLeftMm\":2,\"pageWidthMm\":40,\"pageHeightMm\":25,\"fontSizePx\":7,\"barcodeHeightPx\":24,\"showProductName\":true,\"showBarcode\":true,\"showBarcodeText\":true,\"showSellPrice\":true,\"showExpiryDate\":true,\"showBatchNumber\":false,\"storePrefix\":\"\"}",
+        "created_at": "2026-12-19T18:46:33.803Z"
+      },
+      {
+        "id": 3,
+        "name": "برگه A4 (۳ ستون)",
+        "is_default": 0,
+        "config_json": "{\"labelWidthMm\":62,\"labelHeightMm\":34,\"columns\":3,\"gapXMm\":4,\"gapYMm\":4,\"marginTopMm\":10,\"marginRightMm\":8,\"marginBottomMm\":10,\"marginLeftMm\":8,\"pageWidthMm\":210,\"pageHeightMm\":297,\"fontSizePx\":9,\"barcodeHeightPx\":32,\"showProductName\":true,\"showBarcode\":true,\"showBarcodeText\":true,\"showSellPrice\":true,\"showExpiryDate\":true,\"showBatchNumber\":true,\"storePrefix\":\"پخش و سوپرمارکت بهار\"}",
+        "created_at": "2026-12-19T18:46:33.803Z"
+      },
+      {
+        "id": 4,
+        "name": "برچسب درشت انباری ۶۰×۴۰ میلی‌متر",
+        "is_default": 0,
+        "config_json": "{\"shape\":\"rect\",\"labelWidthMm\":60,\"labelHeightMm\":40,\"columns\":1,\"gapXMm\":0,\"gapYMm\":0,\"marginTopMm\":1.5,\"marginRightMm\":2,\"marginBottomMm\":1.5,\"marginLeftMm\":2,\"pageWidthMm\":60,\"pageHeightMm\":40,\"fontSizePx\":10,\"barcodeHeightPx\":42,\"barWidth\":1.5,\"borderRadiusMm\":0,\"showBorder\":true,\"boldPrice\":true,\"showProductName\":true,\"showBarcode\":true,\"showBarcodeText\":true,\"showSellPrice\":true,\"showExpiryDate\":true,\"showBatchNumber\":true,\"storePrefix\":\"\"}",
+        "created_at": "2026-12-19T19:35:28.737Z"
+      },
+      {
+        "id": 5,
+        "name": "لیبل گرد گوشه (Rounded) ۵۰×۳۰",
+        "is_default": 0,
+        "config_json": "{\"shape\":\"rounded\",\"labelWidthMm\":50,\"labelHeightMm\":30,\"columns\":1,\"gapXMm\":0,\"gapYMm\":0,\"marginTopMm\":1.5,\"marginRightMm\":2,\"marginBottomMm\":1.5,\"marginLeftMm\":2,\"pageWidthMm\":50,\"pageHeightMm\":30,\"fontSizePx\":8,\"barcodeHeightPx\":30,\"barWidth\":1.25,\"borderRadiusMm\":4,\"showBorder\":true,\"boldPrice\":true,\"showProductName\":true,\"showBarcode\":true,\"showBarcodeText\":true,\"showSellPrice\":true,\"showExpiryDate\":true,\"showBatchNumber\":true,\"storePrefix\":\"\"}",
+        "created_at": "2026-12-19T19:35:28.738Z"
+      },
+      {
+        "id": 6,
+        "name": "برچسب کپسولی / Pill ۵۵×۲۴",
+        "is_default": 0,
+        "config_json": "{\"shape\":\"pill\",\"labelWidthMm\":55,\"labelHeightMm\":24,\"columns\":1,\"gapXMm\":0,\"gapYMm\":0,\"marginTopMm\":1.5,\"marginRightMm\":2,\"marginBottomMm\":1.5,\"marginLeftMm\":2,\"pageWidthMm\":55,\"pageHeightMm\":24,\"fontSizePx\":8,\"barcodeHeightPx\":22,\"barWidth\":1.25,\"borderRadiusMm\":12,\"showBorder\":true,\"boldPrice\":true,\"showProductName\":true,\"showBarcode\":true,\"showBarcodeText\":true,\"showSellPrice\":true,\"showExpiryDate\":true,\"showBatchNumber\":false,\"storePrefix\":\"\"}",
+        "created_at": "2026-12-19T19:35:28.738Z"
+      },
+      {
+        "id": 7,
+        "name": "برچسب دایره‌ای ۴۵mm",
+        "is_default": 0,
+        "config_json": "{\"shape\":\"circle\",\"labelWidthMm\":45,\"labelHeightMm\":45,\"columns\":1,\"gapXMm\":0,\"gapYMm\":0,\"marginTopMm\":1.5,\"marginRightMm\":2,\"marginBottomMm\":1.5,\"marginLeftMm\":2,\"pageWidthMm\":45,\"pageHeightMm\":45,\"fontSizePx\":8,\"barcodeHeightPx\":22,\"barWidth\":1,\"borderRadiusMm\":25,\"showBorder\":true,\"boldPrice\":true,\"showProductName\":true,\"showBarcode\":true,\"showBarcodeText\":true,\"showSellPrice\":true,\"showExpiryDate\":false,\"showBatchNumber\":false,\"storePrefix\":\"\"}",
+        "created_at": "2026-12-19T19:35:28.738Z"
+      },
+      {
+        "id": 8,
+        "name": "لیبل قفسه (Shelf Tag) ۷۰×۳۵",
+        "is_default": 0,
+        "config_json": "{\"shape\":\"shelf\",\"labelWidthMm\":70,\"labelHeightMm\":35,\"columns\":1,\"gapXMm\":0,\"gapYMm\":0,\"marginTopMm\":1.5,\"marginRightMm\":2,\"marginBottomMm\":1.5,\"marginLeftMm\":2,\"pageWidthMm\":70,\"pageHeightMm\":35,\"fontSizePx\":11,\"barcodeHeightPx\":28,\"barWidth\":1.35,\"borderRadiusMm\":0,\"showBorder\":true,\"boldPrice\":true,\"showProductName\":true,\"showBarcode\":true,\"showBarcodeText\":true,\"showSellPrice\":true,\"showExpiryDate\":true,\"showBatchNumber\":true,\"storePrefix\":\"\"}",
+        "created_at": "2026-12-19T19:35:28.738Z"
+      },
+      {
+        "id": 9,
+        "name": "رول دو ردیفه (۲ ستون) ۵۰×۳۰",
+        "is_default": 0,
+        "config_json": "{\"shape\":\"rect\",\"labelWidthMm\":50,\"labelHeightMm\":30,\"columns\":2,\"gapXMm\":3,\"gapYMm\":0,\"marginTopMm\":1.5,\"marginRightMm\":1.5,\"marginBottomMm\":1.5,\"marginLeftMm\":1.5,\"pageWidthMm\":106,\"pageHeightMm\":32,\"fontSizePx\":8,\"barcodeHeightPx\":30,\"barWidth\":1.25,\"borderRadiusMm\":0,\"showBorder\":true,\"boldPrice\":true,\"showProductName\":true,\"showBarcode\":true,\"showBarcodeText\":true,\"showSellPrice\":true,\"showExpiryDate\":true,\"showBatchNumber\":false,\"storePrefix\":\"\"}",
+        "created_at": "2026-12-19T19:35:28.738Z"
+      },
+      {
+        "id": 10,
+        "name": "برگه A4 (۴ ستون فشرده)",
+        "is_default": 0,
+        "config_json": "{\"shape\":\"rect\",\"labelWidthMm\":46,\"labelHeightMm\":26,\"columns\":4,\"gapXMm\":3,\"gapYMm\":3,\"marginTopMm\":8,\"marginRightMm\":8,\"marginBottomMm\":8,\"marginLeftMm\":8,\"pageWidthMm\":210,\"pageHeightMm\":297,\"fontSizePx\":7,\"barcodeHeightPx\":22,\"barWidth\":0.95,\"borderRadiusMm\":0,\"showBorder\":true,\"boldPrice\":true,\"showProductName\":true,\"showBarcode\":true,\"showBarcodeText\":true,\"showSellPrice\":true,\"showExpiryDate\":true,\"showBatchNumber\":false,\"storePrefix\":\"\"}",
+        "created_at": "2026-12-19T19:35:28.738Z"
+      }
+    ]
+  }
+}
